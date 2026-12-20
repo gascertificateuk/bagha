@@ -1,26 +1,72 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Bagha design tokens: one place for every colour, font and radius. */
+@theme {
+  --color-forest: #174d35;
+  --color-forest-dark: #10392a;
+  --color-fresh: #65a66b;
+  --color-leaf: #3f7a47; /* darker green for text on light backgrounds */
+  --color-gold: #e9b949;
+  --color-cream: #faf9f2;
+  --color-ink: #24332b;
+  --color-body: #4a5a51;
+  --color-muted: #5b6b62;
+  --color-line: #eeebdd;
+  --color-field: #ddd9c8;
+  --color-sand: #f3f1e6;
+  --color-mint: #eaf2e6;
+  --color-wheat: #f6efd9;
+  --color-wheat-ink: #5e4b14;
+  --color-rust: #9a3b24;
+  --color-blush: #fbe9e4;
+  --color-mist: #cfe0d4;
+
+  --font-sans: var(--font-inter), var(--font-hind), system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-hind), system-ui, sans-serif;
+  --font-bangla: var(--font-hind), var(--font-inter), system-ui, sans-serif;
+
+  --radius-card: 1.5rem;
+  --shadow-soft: 0 18px 40px -18px rgb(23 77 53 / 0.35);
+  --shadow-float: 0 30px 60px -40px rgb(23 77 53 / 0.45);
+
+  --animate-rise: rise 0.7s ease-out both;
+  --animate-grow: grow 1.4s ease-out both;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html { scroll-behavior: smooth; }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Bangla needs a little more size and line height so marks never clip. */
+:lang(bn) body { font-family: var(--font-bangla); font-size: 1.0625rem; }
+:lang(bn) h1, :lang(bn) h2, :lang(bn) h3 { font-family: var(--font-bangla); line-height: 1.35; letter-spacing: 0; }
+
+:focus-visible { outline: 3px solid var(--color-gold); outline-offset: 2px; }
+
+@layer components {
+  .lift { transition: transform .25s ease, box-shadow .25s ease; }
+  .lift:hover { transform: translateY(-4px); box-shadow: var(--shadow-soft); }
+  .zoom img { transition: transform .6s ease; }
+  .zoom:hover img { transform: scale(1.05); }
+  .eyebrow { color: var(--color-leaf); font-weight: 700; font-size: .875rem; letter-spacing: .08em; text-transform: uppercase; }
+  .field { min-height: 50px; border-radius: 12px; border: 1.5px solid var(--color-field); padding: 0 12px; background: #fcfbf6; color: var(--color-ink); font-weight: 500; width: 100%; }
+  .field:disabled { background: #f1efe6; color: var(--color-muted); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
